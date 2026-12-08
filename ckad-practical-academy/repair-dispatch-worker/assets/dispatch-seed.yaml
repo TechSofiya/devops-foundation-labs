@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dispatch-pilot
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dispatch-queue
+  namespace: dispatch-pilot
+data:
+  mode: accepting
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dispatch-notes
+  namespace: dispatch-pilot
+data:
+  message: synthetic fixture for checking access boundaries

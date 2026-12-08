@@ -1,0 +1,46 @@
+{
+  "title": "CKAD Practical Academy · Repair the Dispatch Worker",
+  "description": "Recover a Kubernetes worker by repairing its configuration, API permissions, and container identity.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "setup.sh"
+    },
+    "steps": [
+      {
+        "title": "Restore configuration",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Diagnose the denied API request",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "Grant only the required access",
+        "text": "step3/text.md",
+        "verify": "step3/verify.sh"
+      },
+      {
+        "title": "Harden the running worker",
+        "text": "step4/text.md",
+        "verify": "step4/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {"file": "dispatch-seed.yaml", "target": "/root/"},
+        {"file": "dispatch-deployment.yaml", "target": "/root/"},
+        {"file": "dispatch-worker.py", "target": "/root/"},
+        {"file": "dispatch-check.py", "target": "/root/"}
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}
