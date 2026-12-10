@@ -1,0 +1,66 @@
+{
+  "title": "Lab 03 — Services & Basic Networking",
+  "description": "Connect to NGINX using Service DNS, EndpointSlices, ClusterIP and NodePort, then repair a broken selector.",
+  "details": {
+    "intro": {
+      "text": "intro.md"
+    },
+    "steps": [
+      {
+        "title": "Step 1 of 7 — Why Pods need stable access",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Step 2 of 7 — Create a ClusterIP Service",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "Step 3 of 7 — Trace the ports",
+        "text": "step3/text.md"
+      },
+      {
+        "title": "Step 4 of 7 — Trace selectors and EndpointSlices",
+        "text": "step4/text.md"
+      },
+      {
+        "title": "Step 5 of 7 — Make an HTTP request from a client Pod",
+        "text": "step5/text.md",
+        "verify": "step5/verify.sh"
+      },
+      {
+        "title": "Step 6 of 7 — Reach the application through NodePort",
+        "text": "step6/text.md",
+        "verify": "step6/verify.sh"
+      },
+      {
+        "title": "Step 7 of 7 — Repair an independent Service",
+        "text": "step7/text.md",
+        "verify": "step7/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "lab03-web.yaml",
+          "target": "/root/"
+        },
+        {
+          "file": "lab03-broken-service.yaml",
+          "target": "/root/"
+        },
+        {
+          "file": "lab03-check.py",
+          "target": "/root/"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}
