@@ -1,0 +1,80 @@
+{
+  "title": "Lab 04 — Environment Variables, ConfigMaps & Secrets",
+  "description": "Compare literal environment variables, ConfigMap and Secret references, mounted updates and an in-place credential migration.",
+  "details": {
+    "intro": {
+      "text": "intro.md"
+    },
+    "steps": [
+      {
+        "title": "Step 1 of 7 — Set a literal environment variable",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Step 2 of 7 — Create and inspect a ConfigMap",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "Step 3 of 7 — Read ConfigMap values in a container",
+        "text": "step3/text.md",
+        "verify": "step3/verify.sh"
+      },
+      {
+        "title": "Step 4 of 7 — Create and consume a synthetic Secret",
+        "text": "step4/text.md",
+        "verify": "step4/verify.sh"
+      },
+      {
+        "title": "Step 5 of 7 — Mount settings and diagnose a missing key",
+        "text": "step5/text.md",
+        "verify": "step5/verify.sh"
+      },
+      {
+        "title": "Step 6 of 7 — Observe two different update paths",
+        "text": "step6/text.md",
+        "verify": "step6/verify.sh"
+      },
+      {
+        "title": "Step 7 of 7 — Move an inline Deployment value to a Secret",
+        "text": "step7/text.md",
+        "verify": "step7/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "lab04-worker.yaml",
+          "target": "/root/"
+        },
+        {
+          "file": "lab04-env.yaml",
+          "target": "/root/"
+        },
+        {
+          "file": "lab04-secret.yaml",
+          "target": "/root/"
+        },
+        {
+          "file": "lab04-volume.yaml",
+          "target": "/root/"
+        },
+        {
+          "file": "lab04-mistake.yaml",
+          "target": "/root/"
+        },
+        {
+          "file": "lab04-check.py",
+          "target": "/root/"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}

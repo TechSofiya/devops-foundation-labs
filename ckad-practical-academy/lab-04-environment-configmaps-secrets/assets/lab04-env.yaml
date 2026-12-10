@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-env
+  namespace: ckad-config
+spec:
+  containers:
+    - name: settings
+      image: docker.io/library/busybox:1.37.0-musl@sha256:f6a95d611e0a8780fabdb2aec43e31275b2720dfefa3e41b16835bfc42454478
+      command: ["sleep", "3600"]
+      env:
+        - name: APP_MODE
+          valueFrom:
+            configMapKeyRef:
+              name: app-settings
+              key: mode
+      envFrom:
+        - configMapRef:
+            name: app-settings

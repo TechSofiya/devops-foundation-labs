@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-worker
+  namespace: ckad-config
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: config-worker
+  template:
+    metadata:
+      labels:
+        app: config-worker
+    spec:
+      containers:
+        - name: settings
+          image: docker.io/library/busybox:1.37.0-musl@sha256:f6a95d611e0a8780fabdb2aec43e31275b2720dfefa3e41b16835bfc42454478
+          command: ["sleep", "3600"]
+          env:
+            - name: APP_MODE
+              value: intro
+            - name: APP_TOKEN
+              value: synthetic-inline-value

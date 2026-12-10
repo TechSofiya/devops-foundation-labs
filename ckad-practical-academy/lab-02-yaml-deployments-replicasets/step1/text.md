@@ -52,7 +52,7 @@ A **manifest** is a file that describes an object you want Kubernetes to manage.
    kubectl explain deployment.spec.template
    ```
 
-   `explain` reads the cluster's field descriptions. Look for `KIND: Deployment`, `VERSION: apps/v1`, and the template description.
+   `explain` reads the cluster's field descriptions. Look for `GROUP: apps`, `KIND: Deployment`, `VERSION: v1`, and the template description.
 
 4. Click **CHECK** to verify the practice namespace.
 
