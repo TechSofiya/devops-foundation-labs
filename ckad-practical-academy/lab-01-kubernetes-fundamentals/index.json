@@ -1,0 +1,22 @@
+{
+  "title": "Lab 01 — Kubernetes Fundamentals & Your First Pod",
+  "description": "A beginner lab on clusters, namespaces, and creating, inspecting, and deleting standalone Pods.",
+  "details": {
+    "intro": {"text": "intro.md"},
+    "steps": [
+      {"title": "Step 1 of 6 — Explore your Kubernetes environment", "text": "step1/text.md", "verify": "step1/verify.sh"},
+      {"title": "Step 2 of 6 — Create your first Pod", "text": "step2/text.md", "verify": "step2/verify.sh"},
+      {"title": "Step 3 of 6 — Inspect your Pod", "text": "step3/text.md"},
+      {"title": "Step 4 of 6 — Interact with a container", "text": "step4/text.md"},
+      {"title": "Step 5 of 6 — Your first independent challenge", "text": "step5/text.md", "verify": "step5/verify.sh"},
+      {"title": "Step 6 of 6 — Understand the Pod lifecycle", "text": "step6/text.md", "verify": "step6/verify.sh"}
+    ],
+    "finish": {"text": "finish.md"},
+    "assets": {
+      "host01": [
+        {"file": "ckad-lab01-check.sh", "target": "/root/"}
+      ]
+    }
+  },
+  "backend": {"imageid": "kubernetes-kubeadm-1node"}
+}

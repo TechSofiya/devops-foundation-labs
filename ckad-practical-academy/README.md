@@ -1,12 +1,7 @@
 # CKAD Practical Academy
 
-The pilot is [Repair the Dispatch Worker](repair-dispatch-worker/intro.md). It uses the free single-node Kubernetes backend.
+Start with [Lab 01 — Kubernetes Fundamentals & Your First Pod](lab-01-kubernetes-fundamentals/intro.md).
 
-| Checkpoint | CKAD coverage |
-| --- | --- |
-| Restore configuration | ConfigMaps, Secrets, required environment references, Pod events and in-place Deployment updates |
-| Diagnose the denied API request | Workload identity, authentication versus authorization, container logs and debugging |
-| Grant only the required access | ServiceAccounts, namespaced RBAC, least privilege and runtime request verification |
-| Harden the running worker | Pod and container security settings, Linux identities, privilege escalation, seccomp and capabilities |
+The academy starts with guided labs, then moves to independent practice with optional hints and finally to timed CKAD mock exams. Lab 01 is the first guided lab. Pair it with a mental-model lesson or revisit it on its own.
 
-See the [pilot acceptance notes](repair-dispatch-worker/tests/validation.md) for local test instructions and the Killercoda approval boundary.
+Each lab introduction gives its number, title, difficulty, time estimate, prerequisites, numbered outline, and learning objectives. Keep the introduction and completion page separate from the instructional steps. Begin each instructional page with `Step N of M — Topic`, number the learner actions and requirements, and show the previous and next topics where applicable.
