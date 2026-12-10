@@ -1,5 +1,7 @@
 """Verify configuration sources and what the running containers receive."""
 
+from base64 import b64encode
+from copy import deepcopy
 import json
 from pathlib import Path
 import subprocess
@@ -7,7 +9,8 @@ import sys
 
 NS = "ckad-config"
 WORKER = "deployment/config-worker"
-WORKER_UID = Path("/tmp/ckad-lab04-worker-uid")
+WORKER_BASELINE = Path("/tmp/ckad-lab04-worker-baseline.json")
+ORIGINAL_TOKEN = "synthetic-inline-value"
 ENV_UID = Path("/tmp/ckad-lab04-env-uid")
 FILE_UID = Path("/tmp/ckad-lab04-file-uid")
 
@@ -61,6 +64,13 @@ def settings(spec):
 
 def variable(container, name):
     return next((entry for entry in container.get("env", []) if entry["name"] == name), {})
+
+
+def worker_spec_without_token(deployment):
+    spec = deepcopy(deployment["spec"])
+    container = settings(spec["template"]["spec"])
+    container["env"] = [entry for entry in container.get("env", []) if entry["name"] != "APP_TOKEN"]
+    return spec
 
 
 def reference(container, name, kind, obj, key):
@@ -123,10 +133,14 @@ def main(step):
         deployment = worker()
         container = settings(deployment["spec"]["template"]["spec"])
         require(variable(container, "APP_MODE").get("value") == "intro", "Start with the literal APP_MODE=intro.")
-        require(variable(container, "APP_TOKEN").get("value") == "synthetic-inline-value",
+        require(variable(container, "APP_TOKEN").get("value") == ORIGINAL_TOKEN,
                 "Start with the supplied worker template before migrating its inline token.")
         worker_mode()
-        WORKER_UID.write_text(deployment["metadata"]["uid"])
+        token(WORKER, "APP_TOKEN", ORIGINAL_TOKEN)
+        WORKER_BASELINE.write_text(json.dumps({
+            "uid": deployment["metadata"]["uid"],
+            "spec": worker_spec_without_token(deployment),
+        }))
         return "The literal APP_MODE is visible in the original Deployment."
     if step == 2:
         config("guided")
@@ -155,12 +169,20 @@ def main(step):
         load_uid(FILE_UID, file_pod("updated"), 5)
         return "The same Pods show the old environment value and the updated mounted file."
     deployment = worker()
-    load_uid(WORKER_UID, deployment, 1)
+    require(WORKER_BASELINE.is_file(), "Complete Step 1 CHECK to record the starting Deployment.")
+    baseline = json.loads(WORKER_BASELINE.read_text())
+    require(baseline["uid"] == deployment["metadata"]["uid"],
+            "The object from Step 1 was replaced. Follow the lesson's recovery guidance.")
     container = settings(deployment["spec"]["template"]["spec"])
     reference(container, "APP_TOKEN", "secretKeyRef", "deployment-access", "token")
+    require(baseline["spec"] == worker_spec_without_token(deployment),
+            "Keep the rest of the original Deployment spec. Change only the source of APP_TOKEN.")
+    secret = get("secret/deployment-access")
+    require(secret.get("data", {}).get("token") == b64encode(ORIGINAL_TOKEN.encode()).decode(),
+            "Set deployment-access/token to the original inline value. This exercise preserves the credential.")
     worker_mode()
-    token(WORKER, "APP_TOKEN", "synthetic-practice-value")
-    return "The original Deployment is ready and receives its token from the new Secret."
+    token(WORKER, "APP_TOKEN", ORIGINAL_TOKEN)
+    return "The original Deployment is ready and receives the unchanged token from the Secret."
 
 
 try:

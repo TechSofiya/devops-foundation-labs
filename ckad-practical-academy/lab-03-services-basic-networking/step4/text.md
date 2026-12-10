@@ -18,7 +18,11 @@ A Service **selector** matches Pod labels in its namespace. An **EndpointSlice**
      -l kubernetes.io/service-name=web-internal -o wide
    ```
 
-   Expect a generated slice name, port `80`, and the Pod's IP in `ENDPOINTS`. The address belongs to the backend rather than the Service. To inspect readiness, use `kubectl describe endpointslice SLICE_NAME -n ckad-networking` and read the endpoint conditions.
+   Expect a generated slice name, port `80`, and the Pod's IP in `ENDPOINTS`. The address belongs to the backend rather than the Service. To inspect readiness, replace the `SLICE_NAME` placeholder below with the actual name from the `NAME` column before running the command. Read the endpoint conditions.
+
+   ```text
+   kubectl describe endpointslice SLICE_NAME -n ckad-networking
+   ```
 
 3. Think about an empty endpoints list. The Service object can exist and have an IP before there are usable backends. A label mismatch or unavailable Pods are two things to investigate. Continue with **NEXT**.
 

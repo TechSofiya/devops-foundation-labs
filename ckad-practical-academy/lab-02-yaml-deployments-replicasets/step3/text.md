@@ -18,9 +18,9 @@ Deployment  ── desired replicas and Pod template
 
    Expect Deployment `READY 1/1`, a ReplicaSet with `DESIRED 1`, `CURRENT 1`, and `READY 1`, and one Running Pod. The ReplicaSet and Pod names contain generated suffixes. A ReplicaSet with zero replicas can remain after a template edit.
 
-2. Replace `POD_NAME` and `REPLICASET_NAME` with the names from your output. Read which object controls each resource.
+2. Replace the `POD_NAME` and `REPLICASET_NAME` placeholders with the actual names from your output before running these commands. Read which object controls each resource.
 
-   ```bash
+   ```text
    kubectl describe pod POD_NAME -n ckad-deployments
    kubectl describe replicaset REPLICASET_NAME -n ckad-deployments
    ```

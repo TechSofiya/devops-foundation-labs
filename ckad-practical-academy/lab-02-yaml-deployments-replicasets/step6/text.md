@@ -10,10 +10,15 @@
      -o custom-columns='NAME:.metadata.name,UID:.metadata.uid'
    ```
 
-3. Replace `POD_NAME` with a Pod shown as `1/1 Running`. Skip any row marked `Terminating` from the earlier edit. Delete just the selected Pod and list the names and UIDs again.
+3. Replace the `POD_NAME` placeholder with the name of a Pod shown as `1/1 Running` before running the delete command. Skip any row marked `Terminating` from the earlier edit.
+
+   ```text
+   kubectl delete pod POD_NAME -n ckad-deployments --timeout=60s
+   ```
+
+   List the names and UIDs again and wait for the Deployment.
 
    ```bash
-   kubectl delete pod POD_NAME -n ckad-deployments --timeout=60s
    kubectl get pods -n ckad-deployments -l app=lesson-web \
      -o custom-columns='NAME:.metadata.name,UID:.metadata.uid'
    kubectl rollout status deployment/lesson-web -n ckad-deployments --timeout=60s

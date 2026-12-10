@@ -7,11 +7,11 @@
    ```bash
    kubectl create deployment lesson-web -n ckad-deployments \
      --image=docker.io/library/nginx:1.30.9-alpine@sha256:f4d899d80aace5e118306956588eb256be0a1bcac97058d98e4788cd1c9082d5 \
-     --port=80 --dry-run=client -o yaml > /root/lab02-generated.yaml
+     --replicas=1 --port=80 --dry-run=client -o yaml > /root/lab02-generated.yaml
    cat /root/lab02-generated.yaml
    ```
 
-   `--dry-run=client` generates the object locally. `-o yaml` prints its YAML. Look for the Deployment, its selector, and the container image. The supplied manifest includes additional teaching labels.
+   `--replicas=1` sets the desired Pod count. Look for `replicas: 1` under `spec`. `--dry-run=client` generates the object locally and `-o yaml` prints its YAML. Check the Deployment's selector and container image too. The supplied manifest includes additional teaching labels.
 
 2. Apply the supplied manifest and wait for Kubernetes to bring the desired Pods up.
 
@@ -20,7 +20,11 @@
    kubectl rollout status deployment/lesson-web -n ckad-deployments --timeout=60s
    ```
 
-   `-f` names the file to submit. `rollout status` waits for the Deployment's Pods to come up, with a one-minute limit. Expect `deployment.apps/lesson-web created` and then `deployment "lesson-web" successfully rolled out`. If it times out, use `kubectl get pods -n ckad-deployments` and `kubectl describe pod POD_NAME -n ckad-deployments` to inspect events.
+   `-f` names the file to submit. `rollout status` waits for the Deployment's Pods to come up, with a one-minute limit. Expect `deployment.apps/lesson-web created` and then `deployment "lesson-web" successfully rolled out`. If it times out, list the Pods with `kubectl get pods -n ckad-deployments`. Replace the `POD_NAME` placeholder below with the actual name of a `lesson-web` Pod before running the command to inspect its events.
+
+   ```text
+   kubectl describe pod POD_NAME -n ckad-deployments
+   ```
 
 3. Click **CHECK** to verify the Deployment and its ready managed Pod.
 

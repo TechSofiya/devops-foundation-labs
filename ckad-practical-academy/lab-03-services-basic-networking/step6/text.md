@@ -13,9 +13,9 @@ A **NodePort** Service also publishes a port on the node. A client with network 
 
    `PORT(S)` might show `8080:31742/TCP`. In that example, `8080` is the Service port and `31742` is the allocated node port. Use your allocated value. Find your node's `INTERNAL-IP` in the node table.
 
-2. From the lab terminal, replace `NODE_IP` and `NODE_PORT` with those two values.
+2. Replace the `NODE_IP` placeholder with your node's `INTERNAL-IP` and `NODE_PORT` with the allocated node port from `PORT(S)` before running this command in the lab terminal.
 
-   ```bash
+   ```text
    curl --max-time 5 http://NODE_IP:NODE_PORT/
    ```
 

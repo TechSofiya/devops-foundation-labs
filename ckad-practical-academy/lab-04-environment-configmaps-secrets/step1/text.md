@@ -21,7 +21,7 @@ An **environment variable** is a name and value that a process receives at start
 
    Using `deployment/config-worker` with `exec` selects a Pod managed by that Deployment. `printenv APP_MODE` prints only the selected variable. Expect `intro`.
 
-3. Click **CHECK** to confirm the live value and record the Deployment identity. Keep that Deployment for the last step.
+3. Click **CHECK** to confirm the live environment and record the Deployment's identity and configuration. Keep that Deployment for the last step.
 
 **Previous** · Lab 04 introduction
 

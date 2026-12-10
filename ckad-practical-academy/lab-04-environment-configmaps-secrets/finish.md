@@ -1,6 +1,6 @@
 # Lab 04 complete — Environment Variables, ConfigMaps & Secrets
 
-You separated settings from the image and replaced an inline token on the original Deployment. You also observed a mounted ConfigMap update while the original environment variable stayed the same.
+You separated settings from the image and moved the existing token to a Secret for the original Deployment. You also observed a mounted ConfigMap update while the original environment variable stayed the same.
 
 1. Explain the difference between a Secret key and an environment variable name.
 2. Describe which configuration your original process kept and which file changed.
@@ -8,4 +8,4 @@ You separated settings from the image and replaced an inline token on the origin
 
 **Previous** · Step 7 of 7 — Move an inline Deployment value to a Secret
 
-**Next lab topic** · Application health, logs, and diagnosis
+**Next lab topic** · Jobs and CronJobs
