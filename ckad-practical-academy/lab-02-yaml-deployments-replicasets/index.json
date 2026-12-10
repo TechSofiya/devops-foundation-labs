@@ -1,0 +1,63 @@
+{
+  "title": "Lab 02 — YAML, Deployments & ReplicaSets",
+  "description": "Read and edit Deployment YAML, trace ownership, scale replicas, and observe reconciliation.",
+  "details": {
+    "intro": {
+      "text": "intro.md"
+    },
+    "steps": [
+      {
+        "title": "Step 1 of 7 — Read a Kubernetes manifest",
+        "text": "step1/text.md",
+        "verify": "step1/verify.sh"
+      },
+      {
+        "title": "Step 2 of 7 — Generate YAML and apply a Deployment",
+        "text": "step2/text.md",
+        "verify": "step2/verify.sh"
+      },
+      {
+        "title": "Step 3 of 7 — Trace Deployment ownership",
+        "text": "step3/text.md"
+      },
+      {
+        "title": "Step 4 of 7 — Match labels and edit the Pod template",
+        "text": "step4/text.md",
+        "verify": "step4/verify.sh"
+      },
+      {
+        "title": "Step 5 of 7 — Scale the Deployment",
+        "text": "step5/text.md",
+        "verify": "step5/verify.sh"
+      },
+      {
+        "title": "Step 6 of 7 — Predict and observe Pod replacement",
+        "text": "step6/text.md",
+        "verify": "step6/verify.sh"
+      },
+      {
+        "title": "Step 7 of 7 — Create an independent Deployment",
+        "text": "step7/text.md",
+        "verify": "step7/verify.sh"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "lab02-web.yaml",
+          "target": "/root/"
+        },
+        {
+          "file": "lab02-check.py",
+          "target": "/root/"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "kubernetes-kubeadm-1node"
+  }
+}
